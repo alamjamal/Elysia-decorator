@@ -62,16 +62,18 @@ export class AuthService {
     const valid = await bcrypt.compare(password, user.password);
     if (!valid) throw new Error("Invalid credentials");
 
-    // Generate OTP & store
+    // Delete old OTP records for this user
+    await this.db.delete(this.otps).where(eq(this.otps.userId, user.id));
+
+    // Generate new OTP & store
     const otp = generateOTP();
-    const expires = new Date(Date.now() + 5 * 60 * 1000); // 5 min expiry
+    const expires = new Date(Date.now() + 15 * 60 * 1000); // 15 min expiry
     await this.db.insert(this.otps).values({
       userId: user.id,
       otp,
       expiresAt: expires,
     });
 
-    
     // In production, send OTP via SMS/email
     console.log(`📩 OTP for ${email}: ${otp}`);
 
@@ -91,9 +93,16 @@ export class AuthService {
       where: eq(this.otps.userId, user.id),
     });
     if (!otpRecord) throw new Error("No OTP found for user");
-    // if (otpRecord.isVerified) throw new Error("OTP already used");
+    if (otpRecord.isVerified) throw new Error("OTP already used");
 
     const now = new Date();
+    console.log(
+      `⏱️  OTP Check - Now: ${now.toISOString()}, Expires: ${otpRecord.expiresAt.toISOString()}`
+    );
+    console.log(
+      `⏱️  Time diff: ${otpRecord.expiresAt.getTime() - now.getTime()}ms`
+    );
+
     if (otpRecord.expiresAt < now) throw new Error("OTP expired");
     if (otpRecord.otp !== otp) throw new Error("Invalid OTP");
 
