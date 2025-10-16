@@ -1,7 +1,29 @@
+import "reflect-metadata";
+import * as t from "@sinclair/typebox";
 import { Elysia } from "elysia";
+import { decorators } from "./common/decorators/elysia-decorators";
+import { openapi } from "@elysiajs/openapi";
+import { Database } from "./config/database";
+import { registerTables } from "./common/decorators/inject-table.decorator";
+import { table } from "./modules/users/user.table";
+import { otpTables } from "./modules/users/otp.table";
+import { UserController } from "./modules/users/user.controller";
 
-const app = new Elysia().get("/", () => "Hello Elysia").listen(3000);
+async function bootstrap() {
+  Database.getInstance();
+  registerTables({ ...table, ...otpTables });
 
-console.log(
-  `🦊 Elysia is running at ${app.server?.hostname}:${app.server?.port}`
-);
+  const app = new Elysia()
+    .use(
+      (decorators as any)({
+        controllers: [UserController],
+      })
+    )
+    .use(openapi() as any)
+    .get("/", () => "Elysia + Drizzle + OTP + DTO Validation ✅")
+    .listen(3000);
+
+  console.log("🚀 Server running on http://localhost:3000");
+}
+
+bootstrap();

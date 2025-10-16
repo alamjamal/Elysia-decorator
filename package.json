@@ -3,13 +3,35 @@
   "version": "1.0.50",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "bun run --watch src/index.ts"
+    "dev": "bun run --watch src/index.ts",
+    "migrate": "node scripts/migrate.js"
   },
   "dependencies": {
-    "elysia": "latest"
+    "@elysiajs/jwt": "^1.4.0",
+    "@elysiajs/openapi": "^1.4.11",
+    "@paralleldrive/cuid2": "^2.2.2",
+    "@sinclair/typebox": "^0.32.4",
+    "bcrypt": "^6.0.0",
+    "dotenv": "^17.2.3",
+    "drizzle-orm": "^0.44.6",
+    "drizzle-typebox": "^0.3.3",
+    "elysia": "1.0.0",
+    "elysia-openapi": "^0.0.14",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.16.3",
+    "reflect-metadata": "^0.2.2",
+    "tsyringe": "^4.10.0"
   },
   "devDependencies": {
-    "bun-types": "latest"
+    "bun-types": "latest",
+    "drizzle-kit": "^0.31.5"
+  },
+  "drizzle": {
+    "schema": "src/drizzle/schema.ts",
+    "out": "drizzle"
+  },
+  "overrides": {
+    "@sinclair/typebox": "0.32.4"
   },
   "module": "src/index.js"
 }
