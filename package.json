@@ -4,20 +4,24 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "bun run --watch src/index.ts",
+    "db:generate": "bun run scripts/db-generate.ts",
+    "db:migrate": "bun run src/db/migrate.ts",
+    "db:push": "drizzle-kit push",
+    "db:studio": "drizzle-kit studio",
+    "db:reset": "node scripts/reset-database.js",
     "migrate": "node scripts/migrate.js"
   },
   "dependencies": {
-    "@elysiajs/jwt": "^1.4.0",
+    "@elysiajs/jwt": "1.0.0",
     "@elysiajs/openapi": "^1.4.11",
     "@paralleldrive/cuid2": "^2.2.2",
-    "@sinclair/typebox": "^0.32.4",
     "bcrypt": "^6.0.0",
+    "device-detector-js": "^3.0.3",
     "dotenv": "^17.2.3",
     "drizzle-orm": "^0.44.6",
     "drizzle-typebox": "^0.3.3",
     "elysia": "1.0.0",
-    "elysia-openapi": "^0.0.14",
-    "jsonwebtoken": "^9.0.2",
+    "jose": "^6.1.0",
     "pg": "^8.16.3",
     "reflect-metadata": "^0.2.2",
     "tsyringe": "^4.10.0"

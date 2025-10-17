@@ -1,27 +1,41 @@
-import jwt from "jsonwebtoken";
 import { config } from "../../config/env";
+import { verifyAccessToken, extractToken } from "./jwt.utils";
 
 export const jwtGuard = async (ctx: any, next: any) => {
-  const header = ctx.request?.headers?.get?.("authorization");
-  if (!header?.startsWith("Bearer "))
-    return new Response(JSON.stringify({ error: "Unauthorized" }), {
-      status: 401,
-    });
+  const authHeader = ctx.request?.headers?.get?.("authorization");
+  console.log("🔐 JWT Guard - Authorization header:", authHeader);
 
-  const token = header.split(" ")[1];
+  if (!authHeader?.startsWith("Bearer ")) {
+    console.log("❌ Missing or invalid Authorization header");
+    ctx.set.status = 401;
+    throw new Error("Unauthorized: Missing or invalid Authorization header");
+  }
 
   try {
-    const user = jwt.verify(token, config.JWT_SECRET) as any;
+    const token = extractToken(authHeader);
+    console.log("🔑 JWT Token:", token.substring(0, 20) + "...");
 
-    (ctx as any).user = user;
+    const payload = await verifyAccessToken(token);
 
+    if (!payload) {
+      ctx.set.status = 403;
+      throw new Error("Forbidden: Invalid or expired token");
+    }
+
+    console.log("✅ JWT Verified - User:", payload);
+
+    // Attach user to context
+    (ctx as any).user = payload;
+    console.log("📝 Set ctx.user:", ctx.user);
+
+    // Continue to next middleware/handler
     const result = await next();
+    console.log("🔄 After next() in jwtGuard");
 
     return result;
-  } catch (err) {
-    console.log("❌ JWT Verification failed:", err);
-    return new Response(JSON.stringify({ error: "Invalid token" }), {
-      status: 403,
-    });
+  } catch (err: any) {
+    console.log("❌ JWT Verification failed:", err.message);
+    // Re-throw to let Elysia's error handler manage it
+    throw err;
   }
 };

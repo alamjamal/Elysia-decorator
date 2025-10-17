@@ -1,13 +1,13 @@
 import { injectable } from "tsyringe";
 import { eq, or } from "drizzle-orm";
 import bcrypt from "bcrypt";
-import jwt from "jsonwebtoken";
 import { config } from "../../config/env";
 import { InjectTable } from "../../common/decorators/inject-table.decorator";
 import { Database } from "../../config/database";
 import { userTable } from "../users/user.table";
 import { otpTable } from "../users/otp.table";
 import { UserRole } from "../../common/enums/UserRole";
+import { signAccessToken } from "./jwt.utils";
 
 function generateOTP() {
   return Math.floor(100000 + Math.random() * 900000).toString();
@@ -112,11 +112,12 @@ export class AuthService {
       .set({ isVerified: true })
       .where(eq(this.otps.id, otpRecord.id));
 
-    const token = jwt.sign(
-      { id: user.id, email: user.email, role: user.role },
-      config.JWT_SECRET,
-      { expiresIn: "1h" }
-    );
+    // Create JWT token using Elysia JWT (1 hour expiry)
+    const token = await signAccessToken({
+      userId: user.id,
+      email: user.email,
+      role: user.role,
+    });
 
     return { token, user };
   }

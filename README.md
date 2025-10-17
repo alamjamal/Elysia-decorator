@@ -621,7 +621,7 @@ Contributions are welcome! Please follow these steps:
 
 ## 📖 Documentation
 
-- [Middleware Chain Fix](MIDDLEWARE_FIX.md) - How decorator middleware execution was fixed
+- [Middleware Chain Fix](docs/MIDDLEWARE_FIX.md) - How decorator middleware execution was fixed
 - [OTP Verification Fix](OTP_FIX.md) - Database schema registration issue
 - [Validation Comparison](VALIDATION_COMPARISON.md) - Performance benchmarks
 - [Drizzle Setup](DRIZZLE_README.md) - Database migration guide
