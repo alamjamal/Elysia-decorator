@@ -16,8 +16,8 @@ const outDir = process.env.DRIZZLE_OUT || './drizzle';
 
 export default defineConfig({
     out: outDir,
-    schema: './src/modules/**/*.table.ts',
-    // schema: './src/db/schema.ts',
+    // schema: './src/modules/**/*.table.ts',
+    schema: './src/db/schema.ts',
     dialect: 'postgresql',
     dbCredentials: {
         url: dbUrl

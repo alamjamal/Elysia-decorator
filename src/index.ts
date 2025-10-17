@@ -10,6 +10,8 @@ import { otpTables } from "./modules/users/otp.table";
 import { uploadTables } from "./modules/uploads/upload.table";
 import { UserController } from "./modules/users/user.controller";
 import { UploadController } from "./modules/uploads/upload.controller";
+import { FileUploadController } from "./modules/uploads/file-upload.controller";
+import { staticFileMiddleware } from "./modules/uploads/static-file.middleware";
 import {
   loggingPlugin,
   loggingPluginOnError,
@@ -67,10 +69,13 @@ async function bootstrap() {
       };
     })
 
+    // Add static file serving for uploaded files
+    .use(staticFileMiddleware(process.env.UPLOAD_DIR || "./uploads"))
+
     // Add controllers (similar to NestJS providers)
     .use(
       (decorators as any)({
-        controllers: [UserController, UploadController],
+        controllers: [UserController, UploadController, FileUploadController],
       })
     )
 

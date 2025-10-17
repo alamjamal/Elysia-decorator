@@ -66,7 +66,17 @@ Transform ElysiaJS into a class-based, decorator-driven framework similar to Nes
 - **Custom token registry** for table injection
 - **`@injectable()` decorator** for service classes
 
-### 📦 Additional Features
+### � File Upload System
+
+- **Binary File Handling** with validation and storage
+- **Multiple Upload Support** for batch operations
+- **File Type Validation** with MIME type checking
+- **Size Limits** with configurable restrictions
+- **Static File Serving** with secure access
+- **User File Management** with pagination
+- **Admin Controls** for system oversight
+
+### �📦 Additional Features
 
 - **TypeScript** with strict type checking
 - **Reflect Metadata** for decorator support

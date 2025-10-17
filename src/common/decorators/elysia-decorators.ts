@@ -114,12 +114,18 @@ export function decorators(
                 route.methodName as string
               ) as any[]) || [];
             const args: any[] = [];
-            for (const p of params) {
-              if (p.type === "body") {
-                // Elysia will automatically validate and parse body if schema is provided
-                // and inject it into ctx.body. Just use ctx.body directly.
-                const body = (ctx as any).body;
-                args[p.index] = body;
+
+            // If no parameter decorators are used, pass the full context
+            if (params.length === 0) {
+              args.push(ctx);
+            } else {
+              for (const p of params) {
+                if (p.type === "body") {
+                  // Elysia will automatically validate and parse body if schema is provided
+                  // and inject it into ctx.body. Just use ctx.body directly.
+                  const body = (ctx as any).body;
+                  args[p.index] = body;
+                }
               }
             }
 
